@@ -89,7 +89,7 @@
                          class="h-11 sm:h-12 w-auto object-contain drop-shadow group-hover:scale-105 transition-transform">
                     <div>
                         <span class="block font-bold text-sm sm:text-base tracking-wide text-white leading-tight">
-                            Ma'had Al Islam <span class="text-gold-400">Darul Falah</span>
+                            Ma'had Al Islam <span class="text-gold-400 whitespace-nowrap">Darul Falah</span>
                         </span>
                         <span class="block text-[11px] sm:text-xs text-emerald-200/80">
                             Pilangbangu, Sepat, Masaran, Sragen
@@ -128,158 +128,128 @@
     </header>
 
     <!-- ==================== HERO SECTION ==================== -->
-    <section class="relative islamic-pattern text-white overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20">
+    <section class="relative islamic-pattern text-white overflow-hidden pt-7 pb-12 sm:pt-12 sm:pb-16">
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[650px] h-[320px] bg-gold-500/15 blur-[120px] rounded-full pointer-events-none"></div>
 
         <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <!-- Logo Utuh Tanpa Bingkai Lingkaran -->
-            <div class="flex justify-center mb-5">
+            <div class="flex justify-center mb-3.5 sm:mb-4">
                 <img src="https://drive.google.com/thumbnail?id=1BX44oQVr9JVEhGGKtc9y-Rqj__0hvv0j&sz=w1000"
                      data-fallback="mahad.png"
                      onerror="handleLogoError(this)"
                      alt="Logo Pondok Pesantren Al Islam Darul Falah"
-                     class="h-28 sm:h-36 w-auto object-contain drop-shadow-2xl">
+                     class="h-24 sm:h-32 w-auto object-contain drop-shadow-2xl">
             </div>
 
             <!-- Nama Arab -->
-            <p class="font-arabic text-3xl sm:text-4xl text-gold-300 mb-3 tracking-wide">
+            <p class="font-arabic text-2xl sm:text-4xl text-gold-300 mb-2.5 tracking-wide">
                 المَعْهَدُ الإِسْلَامِيُّ دَارُ الفَلَاحِ
             </p>
 
             <!-- Badge Tahun Ajaran -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-mahad-950/80 border border-gold-500/50 text-gold-300 text-xs sm:text-sm font-semibold mb-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-mahad-950/80 border border-gold-500/50 text-gold-300 text-[11px] sm:text-sm font-semibold mb-3.5 sm:mb-4">
                 <i class="fa-solid fa-star-and-crescent text-gold-400"></i>
                 <span>TAHUN AJARAN 1448 H - 1449 H</span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-3">
-                <span class="block text-gold-400 text-lg sm:text-2xl font-bold uppercase tracking-widest mb-1">
+            <!-- Judul Utama: Darul Falah tetap satu baris di HP -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-2.5">
+                <span class="block text-gold-400 text-sm sm:text-xl font-bold uppercase tracking-widest mb-1">
                     Pendaftaran Santri Baru
                 </span>
-                Ma'had Al Islam <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-yellow-100 to-gold-500">Darul Falah</span>
+                <span class="block sm:inline">Ma'had Al Islam</span>
+                <span class="whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-yellow-100 to-gold-500"> Darul Falah</span>
             </h1>
 
-            <p class="text-emerald-100/90 text-sm sm:text-base max-w-2xl mx-auto mb-8 flex items-center justify-center gap-2">
+            <p class="text-emerald-100/90 text-xs sm:text-base max-w-2xl mx-auto mb-5 flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-location-dot text-gold-400"></i>
                 <span>Pilangbangu, Sepat, Masaran, Sragen. 57282</span>
             </p>
 
-            <!-- Countdown -->
-            <div class="max-w-xl mx-auto bg-mahad-950/75 backdrop-blur-md border border-gold-500/35 rounded-2xl p-4 sm:p-6 mb-8 shadow-2xl">
-                <p id="countdown-label" class="text-xs sm:text-sm uppercase tracking-wider text-gold-300 font-semibold mb-3">
-                    <i class="fa-regular fa-clock mr-1"></i> Batas Akhir Pendaftaran (08 Januari 2027)
+            <!-- ==================== UPDATE JUMLAH PENDAFTAR (DI BAWAH DARUL FALAH) ==================== -->
+            <div id="perolehan" class="max-w-xl mx-auto bg-mahad-950/80 backdrop-blur-md border border-gold-500/40 rounded-2xl p-3.5 sm:p-5 mb-4 shadow-xl text-left">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                        <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gold-300">
+                            Update Jumlah Pendaftar
+                        </span>
+                    </div>
+                    <button type="button" id="btn-refresh-stat" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mahad-900 hover:bg-mahad-800 border border-gold-500/30 text-[10px] sm:text-xs text-emerald-100 font-semibold transition-colors">
+                        <i class="fa-solid fa-rotate text-gold-400"></i>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+
+                <!-- 3 Angka Ringkas -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+                    <div class="bg-mahad-900/90 border border-gold-500/30 rounded-xl py-2 px-1.5 sm:p-3">
+                        <span class="block text-[10px] sm:text-xs text-gold-300 font-semibold uppercase">Total</span>
+                        <span id="stat-total" class="text-xl sm:text-3xl font-extrabold text-white leading-tight">0</span>
+                        <span id="stat-total-kuota" class="block text-[10px] text-emerald-200/80">/ 80</span>
+                    </div>
+                    <div class="bg-mahad-900/90 border border-mahad-800 rounded-xl py-2 px-1.5 sm:p-3">
+                        <span class="block text-[10px] sm:text-xs text-emerald-300 font-semibold uppercase">Putra</span>
+                        <span id="stat-putra" class="text-xl sm:text-3xl font-extrabold text-white leading-tight">0</span>
+                        <span id="stat-putra-kuota" class="block text-[10px] text-emerald-200/80">/ 40</span>
+                    </div>
+                    <div class="bg-mahad-900/90 border border-mahad-800 rounded-xl py-2 px-1.5 sm:p-3">
+                        <span class="block text-[10px] sm:text-xs text-amber-300 font-semibold uppercase">Putri</span>
+                        <span id="stat-putri" class="text-xl sm:text-3xl font-extrabold text-gold-400 leading-tight">0</span>
+                        <span id="stat-putri-kuota" class="block text-[10px] text-emerald-200/80">/ 40</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar Total -->
+                <div class="mt-2.5 w-full bg-mahad-900 rounded-full h-2 overflow-hidden">
+                    <div id="bar-total" class="bg-gradient-to-r from-gold-400 to-gold-500 h-2 rounded-full transition-all duration-700" style="width: 0%"></div>
+                </div>
+
+                <div class="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[10px] sm:text-xs text-emerald-200/90">
+                    <span id="sisa-total">Sisa kuota: 80 santri (40 Pa / 40 Pi)</span>
+                    <span id="stat-updated" class="text-gold-300/90">Memuat data...</span>
+                </div>
+            </div>
+
+            <!-- ==================== COUNTDOWN DIPERKECIL ==================== -->
+            <div class="max-w-md mx-auto bg-mahad-950/65 backdrop-blur-md border border-gold-500/25 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mb-6 shadow-lg">
+                <p id="countdown-label" class="text-[10px] sm:text-xs uppercase tracking-wider text-gold-300/95 font-semibold mb-2">
+                    <i class="fa-regular fa-clock mr-1"></i> Batas Akhir Pendaftaran (08 Jan 2027)
                 </p>
-                <div class="grid grid-cols-4 gap-2 sm:gap-4">
-                    <div class="bg-mahad-900/90 border border-mahad-800 rounded-xl p-2.5 sm:p-3.5">
-                        <span id="cd-days" class="block text-2xl sm:text-4xl font-extrabold text-white">00</span>
-                        <span class="text-[11px] sm:text-xs text-emerald-300 uppercase">Hari</span>
+                <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+                    <div class="bg-mahad-900/85 border border-mahad-800/90 rounded-lg py-1.5 px-1 sm:py-2">
+                        <span id="cd-days" class="block text-base sm:text-2xl font-extrabold text-white leading-none">00</span>
+                        <span class="block text-[9px] sm:text-[10px] text-emerald-300 uppercase mt-1">Hari</span>
                     </div>
-                    <div class="bg-mahad-900/90 border border-mahad-800 rounded-xl p-2.5 sm:p-3.5">
-                        <span id="cd-hours" class="block text-2xl sm:text-4xl font-extrabold text-white">00</span>
-                        <span class="text-[11px] sm:text-xs text-emerald-300 uppercase">Jam</span>
+                    <div class="bg-mahad-900/85 border border-mahad-800/90 rounded-lg py-1.5 px-1 sm:py-2">
+                        <span id="cd-hours" class="block text-base sm:text-2xl font-extrabold text-white leading-none">00</span>
+                        <span class="block text-[9px] sm:text-[10px] text-emerald-300 uppercase mt-1">Jam</span>
                     </div>
-                    <div class="bg-mahad-900/90 border border-mahad-800 rounded-xl p-2.5 sm:p-3.5">
-                        <span id="cd-minutes" class="block text-2xl sm:text-4xl font-extrabold text-white">00</span>
-                        <span class="text-[11px] sm:text-xs text-emerald-300 uppercase">Menit</span>
+                    <div class="bg-mahad-900/85 border border-mahad-800/90 rounded-lg py-1.5 px-1 sm:py-2">
+                        <span id="cd-minutes" class="block text-base sm:text-2xl font-extrabold text-white leading-none">00</span>
+                        <span class="block text-[9px] sm:text-[10px] text-emerald-300 uppercase mt-1">Menit</span>
                     </div>
-                    <div class="bg-mahad-900/90 border border-mahad-800 rounded-xl p-2.5 sm:p-3.5">
-                        <span id="cd-seconds" class="block text-2xl sm:text-4xl font-extrabold text-gold-400">00</span>
-                        <span class="text-[11px] sm:text-xs text-emerald-300 uppercase">Detik</span>
+                    <div class="bg-mahad-900/85 border border-mahad-800/90 rounded-lg py-1.5 px-1 sm:py-2">
+                        <span id="cd-seconds" class="block text-base sm:text-2xl font-extrabold text-gold-400 leading-none">00</span>
+                        <span class="block text-[9px] sm:text-[10px] text-emerald-300 uppercase mt-1">Detik</span>
                     </div>
                 </div>
             </div>
 
             <!-- CTA Buttons -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                <a href="#formulir" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-600 hover:brightness-110 text-mahad-950 font-extrabold text-base shadow-lg transition-all flex items-center justify-center gap-2.5">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="#formulir" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-600 hover:brightness-110 text-mahad-950 font-extrabold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2.5">
                     <i class="fa-solid fa-file-pen"></i>
                     <span>Isi Formulir Online</span>
                 </a>
-                <a href="https://drive.google.com/file/d/1teHHPf73Pq-3s-qVnNSGFwI4ex7-x1Ce/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-mahad-900/90 hover:bg-mahad-800 border border-gold-500/40 text-white font-semibold text-base transition-all flex items-center justify-center gap-2.5">
+                <a href="https://drive.google.com/file/d/1teHHPf73Pq-3s-qVnNSGFwI4ex7-x1Ce/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-mahad-900/90 hover:bg-mahad-800 border border-gold-500/40 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5">
                     <i class="fa-solid fa-file-pdf text-gold-400"></i>
                     <span>Unduh Formulir PDF</span>
                 </a>
-                <a href="https://bit.ly/DarulFalah" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-mahad-950/60 hover:bg-mahad-900 border border-emerald-600/50 text-emerald-100 font-semibold text-base transition-all flex items-center justify-center gap-2">
+                <a href="https://bit.ly/DarulFalah" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-mahad-950/60 hover:bg-mahad-900 border border-emerald-600/50 text-emerald-100 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
                     <i class="fa-solid fa-map-location-dot text-gold-400"></i>
                     <span>Lokasi Maps</span>
                 </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== PEROLEHAN PENDAFTAR REAL-TIME ==================== -->
-    <section id="perolehan" class="py-10 sm:py-14 bg-white border-b border-mahad-850/10">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-8">
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-mahad-850 bg-emerald-100 px-3.5 py-1.5 rounded-full">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Update Perolehan Pendaftar
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-mahad-950 mt-3">
-                    Jumlah Santri Terdaftar
-                </h2>
-                <p id="stat-updated" class="text-xs sm:text-sm text-slate-500 mt-1.5">
-                    Memuat data terbaru...
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-                <!-- Total Pendaftar -->
-                <div class="bg-mahad-900 text-white rounded-3xl p-6 shadow-md border border-gold-500/30">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-gold-300">Total Pendaftar</span>
-                        <i class="fa-solid fa-users text-gold-400 text-lg"></i>
-                    </div>
-                    <div class="flex items-baseline gap-2">
-                        <span id="stat-total" class="text-4xl font-extrabold text-white">0</span>
-                        <span id="stat-total-kuota" class="text-sm text-emerald-200">/ 80 Kuota</span>
-                    </div>
-                    <div class="mt-4 w-full bg-mahad-950 rounded-full h-2.5 overflow-hidden">
-                        <div id="bar-total" class="bg-gradient-to-r from-gold-400 to-gold-500 h-2.5 rounded-full transition-all duration-700" style="width: 0%"></div>
-                    </div>
-                    <p id="sisa-total" class="text-xs text-emerald-200 mt-2">Sisa kuota: 80 santri</p>
-                </div>
-
-                <!-- Pendaftar Putra -->
-                <div class="bg-cream rounded-3xl p-6 shadow-sm border border-mahad-850/15">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-mahad-850">Santri Putra</span>
-                        <i class="fa-solid fa-person text-mahad-850 text-lg"></i>
-                    </div>
-                    <div class="flex items-baseline gap-2">
-                        <span id="stat-putra" class="text-4xl font-extrabold text-mahad-950">0</span>
-                        <span id="stat-putra-kuota" class="text-sm text-slate-500">/ 40 Kuota</span>
-                    </div>
-                    <div class="mt-4 w-full bg-emerald-100 rounded-full h-2.5 overflow-hidden">
-                        <div id="bar-putra" class="bg-mahad-850 h-2.5 rounded-full transition-all duration-700" style="width: 0%"></div>
-                    </div>
-                    <p id="sisa-putra" class="text-xs text-slate-600 mt-2">Sisa kuota: 40 putra</p>
-                </div>
-
-                <!-- Pendaftar Putri -->
-                <div class="bg-cream rounded-3xl p-6 shadow-sm border border-gold-500/35">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-gold-700">Santri Putri</span>
-                        <i class="fa-solid fa-person-dress text-gold-600 text-lg"></i>
-                    </div>
-                    <div class="flex items-baseline gap-2">
-                        <span id="stat-putri" class="text-4xl font-extrabold text-mahad-950">0</span>
-                        <span id="stat-putri-kuota" class="text-sm text-slate-500">/ 40 Kuota</span>
-                    </div>
-                    <div class="mt-4 w-full bg-amber-100 rounded-full h-2.5 overflow-hidden">
-                        <div id="bar-putri" class="bg-gold-500 h-2.5 rounded-full transition-all duration-700" style="width: 0%"></div>
-                    </div>
-                    <p id="sisa-putri" class="text-xs text-slate-600 mt-2">Sisa kuota: 40 putri</p>
-                </div>
-            </div>
-
-            <div class="mt-5 flex items-center justify-center gap-3 text-xs text-slate-500">
-                <span id="stat-source-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">
-                    <i class="fa-solid fa-database"></i> Sumber data: Rekap Panitia
-                </span>
-                <button type="button" id="btn-refresh-stat" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-300 hover:bg-emerald-50 text-mahad-900 font-semibold transition-colors">
-                    <i class="fa-solid fa-rotate"></i> Muat Ulang
-                </button>
             </div>
         </div>
     </section>
@@ -828,16 +798,14 @@
               otomatis menghitung jumlah Putra, Putri, dan Total Pendaftar!
 
            2) Cara MANUAL (Cadangan jika Google Sheet belum dibuka publik):
-              Cukup ubah angka putra, putri, dan tanggalUpdate di bawah ini.
+              Cukup ubah angka manualPutra, manualPutri, dan tanggalUpdateManual.
         */
         const CONFIG_PSB = {
             kuotaPutra: 40,
             kuotaPutri: 40,
-            // Data cadangan manual (ubah di sini jika ingin update manual)
             manualPutra: 0,
             manualPutri: 0,
             tanggalUpdateManual: "19 Desember 2026",
-            // Koneksi otomatis ke tab "Rekap Pendaftar" Google Sheet Anda
             googleSheetId: "1kZUuJret2YPmnWeB0R8JdJ_p3Kz8G16lASiRreb-6UM",
             sheetTabName: "Rekap Pendaftar"
         };
@@ -864,36 +832,30 @@
             return result;
         }
 
-        function renderStatistikPendaftar(putra, putri, sumberText, waktuText) {
+        function renderStatistikPendaftar(putra, putri, waktuText) {
             const total = putra + putri;
             const kuotaTotal = CONFIG_PSB.kuotaPutra + CONFIG_PSB.kuotaPutri;
-
             const pctTotal = Math.min(100, Math.round((total / kuotaTotal) * 100));
-            const pctPutra = Math.min(100, Math.round((putra / CONFIG_PSB.kuotaPutra) * 100));
-            const pctPutri = Math.min(100, Math.round((putri / CONFIG_PSB.kuotaPutri) * 100));
 
             document.getElementById('stat-total').textContent = total;
             document.getElementById('stat-putra').textContent = putra;
             document.getElementById('stat-putri').textContent = putri;
 
-            document.getElementById('stat-total-kuota').textContent = `/ ${kuotaTotal} Kuota`;
-            document.getElementById('stat-putra-kuota').textContent = `/ ${CONFIG_PSB.kuotaPutra} Kuota`;
-            document.getElementById('stat-putri-kuota').textContent = `/ ${CONFIG_PSB.kuotaPutri} Kuota`;
+            document.getElementById('stat-total-kuota').textContent = `/ ${kuotaTotal}`;
+            document.getElementById('stat-putra-kuota').textContent = `/ ${CONFIG_PSB.kuotaPutra}`;
+            document.getElementById('stat-putri-kuota').textContent = `/ ${CONFIG_PSB.kuotaPutri}`;
 
             document.getElementById('bar-total').style.width = `${pctTotal}%`;
-            document.getElementById('bar-putra').style.width = `${pctPutra}%`;
-            document.getElementById('bar-putri').style.width = `${pctPutri}%`;
 
             const sisaTotal = Math.max(0, kuotaTotal - total);
             const sisaPutra = Math.max(0, CONFIG_PSB.kuotaPutra - putra);
             const sisaPutri = Math.max(0, CONFIG_PSB.kuotaPutri - putri);
 
-            document.getElementById('sisa-total').textContent = sisaTotal === 0 ? 'Kuota Gelombang 1 Terpenuhi' : `Sisa kuota: ${sisaTotal} santri`;
-            document.getElementById('sisa-putra').textContent = sisaPutra === 0 ? 'Kuota Putra Penuh' : `Sisa kuota: ${sisaPutra} putra`;
-            document.getElementById('sisa-putri').textContent = sisaPutri === 0 ? 'Kuota Putri Penuh' : `Sisa kuota: ${sisaPutri} putri`;
+            document.getElementById('sisa-total').textContent = sisaTotal === 0
+                ? 'Kuota Gelombang 1 Terpenuhi'
+                : `Sisa kuota: ${sisaTotal} (${sisaPutra} Pa / ${sisaPutri} Pi)`;
 
-            document.getElementById('stat-updated').textContent = `Per tanggal: ${waktuText}`;
-            document.getElementById('stat-source-badge').innerHTML = `<i class="fa-solid fa-database"></i> ${sumberText}`;
+            document.getElementById('stat-updated').textContent = `Per ${waktuText}`;
         }
 
         async function loadStatistikPendaftar() {
@@ -906,8 +868,6 @@
 
                 let putra = 0;
                 let putri = 0;
-
-                // Cari kolom "Jenis Kelamin" secara otomatis dari baris header
                 let jkCol = -1;
                 let namaCol = -1;
                 let headerIndex = -1;
@@ -932,8 +892,8 @@
                         if (jkVal.includes('laki') || jkVal.includes('putra')) putra++;
                         else if (jkVal.includes('perempuan') || jkVal.includes('putri')) putri++;
                     }
-                    const nowStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-                    renderStatistikPendaftar(putra, putri, 'Otomatis dari Google Sheet (Rekap Pendaftar)', nowStr);
+                    const nowStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+                    renderStatistikPendaftar(putra, putri, nowStr);
                     return;
                 }
                 throw new Error('Header belum ditemukan');
@@ -941,7 +901,6 @@
                 renderStatistikPendaftar(
                     CONFIG_PSB.manualPutra,
                     CONFIG_PSB.manualPutri,
-                    'Mode Manual (aktifkan Share Viewer pada Google Sheet untuk sinkron otomatis)',
                     CONFIG_PSB.tanggalUpdateManual
                 );
             }
@@ -959,7 +918,6 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            // Muat perolehan jumlah pendaftar
             loadStatistikPendaftar();
             document.getElementById('btn-refresh-stat').addEventListener('click', () => {
                 loadStatistikPendaftar();
