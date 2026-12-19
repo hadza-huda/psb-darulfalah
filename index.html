@@ -14,7 +14,10 @@
     <!-- Preview Saat Link Dibagikan (WhatsApp / Sosmed) -->
     <meta property="og:title" content="PSB Ma'had Al Islam Darul Falah 1448-1449 H">
     <meta property="og:description" content="Pendaftaran Santri Baru Pilangbangu, Sepat, Masaran, Sragen. Kuota 40 Putra & 40 Putri.">
-    <meta property="og:image" content="https://drive.google.com/thumbnail?id=1BX44oQVr9JVEhGGKtc9y-Rqj__0hvv0j&sz=w512">
+    <meta property="og:image" content="https://hadza-huda.github.io/psb-darulfalah/brosur-psb.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="1126">
     <meta property="og:url" content="https://hadza-huda.github.io/psb-darulfalah/">
     <meta property="og:type" content="website">
 
@@ -1098,6 +1101,8 @@ Jazakumullahu khairan katsiran.`;
             const emojiKalMasehi = '\u{1F4C5}';  // 📅
             const emojiShare = '\u{1F504}';      // 🔄
 
+            const brosurDriveUrl = 'https://drive.google.com/file/d/1szjM1WJNJcs_AhjKxdM3m5AjlZ14Dc0l/view?usp=drivesdk';
+
             const shareMessage =
 `${emojiBuku}${emojiBuku}${emojiBuku}
 *Ma'had Al Islam Darul Falah*
@@ -1118,10 +1123,40 @@ Narahubung:
 Info & Pendaftaran Online:
 https://hadza-huda.github.io/psb-darulfalah/
 
+Brosur Lengkap:
+${brosurDriveUrl}
+
 ${emojiShare} FreeShare`;
 
-            document.getElementById('share-wa-btn').addEventListener('click', () => {
-                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareMessage)}`, '_blank', 'noopener,noreferrer');
+            document.getElementById('share-wa-btn').addEventListener('click', async () => {
+                const openWaFallback = () => {
+                    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareMessage)}`, '_blank', 'noopener,noreferrer');
+                };
+
+                // Di HP/browser modern: kirim langsung FILE GAMBAR brosur + tulisan sekaligus
+                if (navigator.share && navigator.canShare) {
+                    try {
+                        const res = await fetch('brosur-psb.jpg', { cache: 'no-cache' });
+                        if (res.ok) {
+                            const blob = await res.blob();
+                            const file = new File([blob], 'Brosur-PSB-Darul-Falah-1448-1449H.jpg', { type: 'image/jpeg' });
+                            if (navigator.canShare({ files: [file] })) {
+                                await navigator.share({
+                                    title: "PSB Ma'had Al Islam Darul Falah 1448-1449 H",
+                                    text: shareMessage,
+                                    files: [file]
+                                });
+                                return;
+                            }
+                        }
+                    } catch (err) {
+                        // Jika user membatalkan dialog share, jangan buka WA lagi
+                        if (err && err.name === 'AbortError') return;
+                    }
+                }
+
+                // Fallback untuk desktop/browser lama: kirim teks + link brosur Google Drive ke WhatsApp
+                openWaFallback();
             });
             document.getElementById('copy-link-btn').addEventListener('click', () => {
                 copyText('https://hadza-huda.github.io/psb-darulfalah/', 'Tautan PSB berhasil disalin!');
