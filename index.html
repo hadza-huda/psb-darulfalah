@@ -71,22 +71,53 @@
             background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23064e3b' fill-opacity='0.04'%3E%3Cpath d='M40 0l10 30 30 10-30 10-10 30-10-30L0 40l30-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
         }
 
-        /* Print Layout A4 untuk Formulir Biodata Santri */
+        /* Print Layout A4 1 Halaman Rapi sesuai Formulir Asli */
         @media print {
-            body * { visibility: hidden; }
-            #print-sheet, #print-sheet * { visibility: visible; }
+            html, body {
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #fff !important;
+                overflow: hidden !important;
+            }
+            body > *:not(#print-sheet) {
+                display: none !important;
+            }
             #print-sheet {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
                 display: block !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 196mm !important;
+                max-height: 277mm !important;
+                margin: 0 auto !important;
+                padding: 2mm 4mm !important;
+                box-sizing: border-box !important;
                 background: #fff !important;
                 color: #000 !important;
-                padding: 12mm 15mm;
-                font-family: "Times New Roman", serif;
+                font-family: "Times New Roman", serif !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                page-break-after: avoid !important;
             }
-            @page { size: A4 portrait; margin: 10mm; }
+            #print-sheet table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                font-size: 8.2pt !important;
+                line-height: 1.22 !important;
+            }
+            #print-sheet td {
+                padding: 0.5px 2px !important;
+                vertical-align: top !important;
+            }
+            #print-sheet .print-sec {
+                font-weight: bold !important;
+                padding-top: 4px !important;
+                padding-bottom: 1px !important;
+                font-size: 8.6pt !important;
+            }
+            @page { size: A4 portrait; margin: 5mm; }
         }
     </style>
 </head>
@@ -483,7 +514,7 @@
         </div>
     </section>
 
-    <!-- ==================== FORMULIR PENDAFTARAN LENGKAP (A–E) ==================== -->
+    <!-- ==================== FORMULIR PENDAFTARAN (SESUAI FORM BIODATA ASLI) ==================== -->
     <section id="formulir" class="py-14 sm:py-20 islamic-pattern-light">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
@@ -494,7 +525,7 @@
                     Formulir Pendaftaran Online
                 </h2>
                 <p class="text-slate-600 text-sm sm:text-base mt-2">
-                    Lengkapi biodata di bawah ini untuk dikirim langsung ke WhatsApp Bagian Pendaftaran (Ustadz Rozi) atau dicetak dalam format resmi A4.
+                    Disesuaikan dengan formulir asli Ma'had Al Islam Darul Falah. Setelah diproses, data akan <strong>menunggu persetujuan</strong> Bagian Pendaftaran / admin sebelum dimasukkan ke Google Sheet.
                 </p>
                 <div class="mt-4">
                     <a href="https://drive.google.com/file/d/1teHHPf73Pq-3s-qVnNSGFwI4ex7-x1Ce/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"
@@ -513,37 +544,53 @@
                             A. Data Pribadi Santri
                         </h3>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="nisn" class="block text-sm font-bold text-mahad-950 mb-1.5">1. NISN</label>
+                                <input type="text" id="nisn" inputmode="numeric" placeholder="Nomor Induk Siswa Nasional" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                            <div>
+                                <label for="nikSantri" class="block text-sm font-bold text-mahad-950 mb-1.5">2. NIK</label>
+                                <input type="text" id="nikSantri" inputmode="numeric" maxlength="16" placeholder="16 digit NIK" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
                             <div class="sm:col-span-2">
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">Nama Lengkap <span class="text-red-500">*</span></label>
+                                <label for="namaSantri" class="block text-sm font-bold text-mahad-950 mb-1.5">3. Nama Lengkap <span class="text-red-500">*</span></label>
                                 <input type="text" id="namaSantri" required placeholder="Nama lengkap sesuai Akte/KK" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">NIK Santri</label>
-                                <input type="text" id="nikSantri" placeholder="16 digit NIK" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                                <label for="tempatLahir" class="block text-sm font-bold text-mahad-950 mb-1.5">4. Tempat Lahir <span class="text-red-500">*</span></label>
+                                <input type="text" id="tempatLahir" required placeholder="Contoh: Sragen" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">NISN</label>
-                                <input type="text" id="nisn" placeholder="Nomor Induk Siswa Nasional" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                                <label for="tanggalLahir" class="block text-sm font-bold text-mahad-950 mb-1.5">5. Tanggal Lahir <span class="text-red-500">*</span></label>
+                                <input type="text" id="tanggalLahir" required pattern="\d{2}/\d{2}/\d{4}" placeholder="dd/mm/yyyy" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">Jenis Kelamin <span class="text-red-500">*</span></label>
+                                <label for="jenisKelamin" class="block text-sm font-bold text-mahad-950 mb-1.5">6. Jenis Kelamin <span class="text-red-500">*</span></label>
                                 <select id="jenisKelamin" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
                                     <option value="">-- Pilih --</option>
-                                    <option value="Laki-laki (Putra)">Laki-laki (Putra)</option>
-                                    <option value="Perempuan (Putri)">Perempuan (Putri)</option>
+                                    <option value="L : Laki-Laki">L : Laki-Laki</option>
+                                    <option value="P : Perempuan">P : Perempuan</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">Tempat, Tanggal Lahir <span class="text-red-500">*</span></label>
-                                <input type="text" id="ttl" required placeholder="Contoh: Sragen, 12 Mei 2014" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                                <label for="pendidikanSebelumnya" class="block text-sm font-bold text-mahad-950 mb-1.5">7. Pendidikan Sebelumnya</label>
+                                <input type="text" id="pendidikanSebelumnya" value="SD / MI" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">Asal Sekolah (SD/MI) <span class="text-red-500">*</span></label>
-                                <input type="text" id="asalSekolah" required placeholder="Nama sekolah asal" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                                <label for="ijazah" class="block text-sm font-bold text-mahad-950 mb-1.5">8. Ijazah</label>
+                                <select id="ijazah" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                                    <option value="">-- Pilih --</option>
+                                    <option value="S : Sudah">S : Sudah</option>
+                                    <option value="B : Belum">B : Belum</option>
+                                </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">Anak ke- / Jumlah Saudara</label>
-                                <input type="text" id="anakKe" placeholder="Contoh: 2 dari 3 bersaudara" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                                <label for="hobi" class="block text-sm font-bold text-mahad-950 mb-1.5">9. Hobi</label>
+                                <input type="text" id="hobi" placeholder="Hobi santri" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="citaCita" class="block text-sm font-bold text-mahad-950 mb-1.5">10. Cita-cita</label>
+                                <input type="text" id="citaCita" placeholder="Cita-cita santri" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
                             </div>
                         </div>
                     </div>
@@ -551,84 +598,205 @@
                     <!-- B. Data Keluarga -->
                     <div>
                         <h3 class="text-base sm:text-lg font-extrabold text-mahad-900 border-b-2 border-gold-500/40 pb-2 mb-5">
-                            B. Data Keluarga (Orang Tua / Wali)
+                            B. Data Keluarga
                         </h3>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">Nama Ayah / Wali <span class="text-red-500">*</span></label>
-                                <input type="text" id="namaAyah" required placeholder="Nama lengkap ayah" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            <div class="sm:col-span-2">
+                                <label for="noKK" class="block text-sm font-bold text-mahad-950 mb-1.5">1. Nomor K. Keluarga</label>
+                                <input type="text" id="noKK" inputmode="numeric" maxlength="16" placeholder="16 digit Nomor Kartu Keluarga" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+
+                            <div class="sm:col-span-2 text-xs font-extrabold uppercase tracking-wider text-mahad-850 pt-1">
+                                2. Identitas Ayah / Wali
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">Pekerjaan Ayah</label>
+                                <label for="namaAyah" class="block text-sm font-bold text-mahad-950 mb-1.5">a. Nama Ayah/Wali <span class="text-red-500">*</span></label>
+                                <input type="text" id="namaAyah" required placeholder="Nama lengkap ayah/wali" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                            <div>
+                                <label for="nikAyah" class="block text-sm font-bold text-mahad-950 mb-1.5">b. NIK/No.KTP Ayah/Wali</label>
+                                <input type="text" id="nikAyah" inputmode="numeric" maxlength="16" placeholder="16 digit NIK Ayah/Wali" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                            <div>
+                                <label for="pendAyah" class="block text-sm font-bold text-mahad-950 mb-1.5">c. Pendidikan Ayah/Wali</label>
+                                <select id="pendAyah" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                                    <option value="">-- Pilih Kode --</option>
+                                    <option value="0 : Tidak Ada">0 : Tidak Ada</option>
+                                    <option value="1 : <= SLTP">1 : &lt;= SLTP</option>
+                                    <option value="2 : SLTA">2 : SLTA</option>
+                                    <option value="3 : D1">3 : D1</option>
+                                    <option value="4 : D2">4 : D2</option>
+                                    <option value="5 : D3">5 : D3</option>
+                                    <option value="6 : D4">6 : D4</option>
+                                    <option value="7 : S1">7 : S1</option>
+                                    <option value="8 : S2">8 : S2</option>
+                                    <option value="9 : S3">9 : S3</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="pekerjaanAyah" class="block text-sm font-bold text-mahad-950 mb-1.5">d. Pekerjaan Ayah/Wali</label>
                                 <input type="text" id="pekerjaanAyah" placeholder="Contoh: Wiraswasta / Petani / Guru" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
                             </div>
-                            <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">Nama Ibu <span class="text-red-500">*</span></label>
-                                <input type="text" id="namaIbu" required placeholder="Nama lengkap ibu" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+
+                            <div class="sm:col-span-2 text-xs font-extrabold uppercase tracking-wider text-mahad-850 pt-2">
+                                3. Identitas Ibu / Wali
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">Pekerjaan Ibu</label>
+                                <label for="namaIbu" class="block text-sm font-bold text-mahad-950 mb-1.5">a. Nama Ibu/Wali <span class="text-red-500">*</span></label>
+                                <input type="text" id="namaIbu" required placeholder="Nama lengkap ibu/wali" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                            <div>
+                                <label for="nikIbu" class="block text-sm font-bold text-mahad-950 mb-1.5">b. NIK/No.KTP Ibu/Wali</label>
+                                <input type="text" id="nikIbu" inputmode="numeric" maxlength="16" placeholder="16 digit NIK Ibu/Wali" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                            <div>
+                                <label for="pendIbu" class="block text-sm font-bold text-mahad-950 mb-1.5">c. Pendidikan Ibu/Wali</label>
+                                <select id="pendIbu" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                                    <option value="">-- Pilih Kode --</option>
+                                    <option value="0 : Tidak Ada">0 : Tidak Ada</option>
+                                    <option value="1 : <= SLTP">1 : &lt;= SLTP</option>
+                                    <option value="2 : SLTA">2 : SLTA</option>
+                                    <option value="3 : D1">3 : D1</option>
+                                    <option value="4 : D2">4 : D2</option>
+                                    <option value="5 : D3">5 : D3</option>
+                                    <option value="6 : D4">6 : D4</option>
+                                    <option value="7 : S1">7 : S1</option>
+                                    <option value="8 : S2">8 : S2</option>
+                                    <option value="9 : S3">9 : S3</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="pekerjaanIbu" class="block text-sm font-bold text-mahad-950 mb-1.5">d. Pekerjaan Ibu/Wali</label>
                                 <input type="text" id="pekerjaanIbu" placeholder="Contoh: Ibu Rumah Tangga" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
                             </div>
+
                             <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">No. KK</label>
-                                <input type="text" id="noKK" placeholder="Nomor Kartu Keluarga" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">No. WhatsApp Aktif Ortu/Wali <span class="text-red-500">*</span></label>
-                                <input type="tel" id="noWa" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
-                            </div>
-                            <div class="sm:col-span-2">
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">Penghasilan Orang Tua / Bulan</label>
+                                <label for="penghasilan" class="block text-sm font-bold text-mahad-950 mb-1.5">4. Rata-rata Penghasilan Orang Tua / bln</label>
                                 <select id="penghasilan" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
-                                    <option value="">-- Pilih Rentang Penghasilan --</option>
-                                    <option value="Kurang dari Rp 1.000.000">Kurang dari Rp 1.000.000</option>
-                                    <option value="Rp 1.000.000 - Rp 2.500.000">Rp 1.000.000 - Rp 2.500.000</option>
-                                    <option value="Rp 2.500.000 - Rp 5.000.000">Rp 2.500.000 - Rp 5.000.000</option>
-                                    <option value="Lebih dari Rp 5.000.000">Lebih dari Rp 5.000.000</option>
+                                    <option value="">-- Pilih Kode --</option>
+                                    <option value="1 : Rp. 500,000 atau kurang">1 : Rp. 500,000 atau kurang</option>
+                                    <option value="2 : Rp. 500.000 - Rp. 1.000.000">2 : Rp. 500.000 - Rp. 1.000.000</option>
+                                    <option value="3 : Rp. 1.000.001 - Rp. 2.000.000">3 : Rp. 1.000.001 - Rp. 2.000.000</option>
+                                    <option value="4 : Rp. 2.000.001 - Rp. 3.000.000">4 : Rp. 2.000.001 - Rp. 3.000.000</option>
+                                    <option value="5 : Rp. 3.000.001 - Rp. 4.000.000">5 : Rp. 3.000.001 - Rp. 4.000.000</option>
+                                    <option value="6 : Rp. 4.000.001 - Rp. 5.000.000">6 : Rp. 4.000.001 - Rp. 5.000.000</option>
                                 </select>
+                            </div>
+                            <div>
+                                <label for="jumlahSaudara" class="block text-sm font-bold text-mahad-950 mb-1.5">5. Jumlah Saudara Kandung</label>
+                                <input type="number" id="jumlahSaudara" min="0" placeholder="Contoh: 2" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
                             </div>
                         </div>
                     </div>
 
-                    <!-- C. Data Alamat Tempat Tinggal -->
+                    <!-- C. Data Alamat Tempat Tinggal Orang Tua / Wali Santri -->
                     <div>
                         <h3 class="text-base sm:text-lg font-extrabold text-mahad-900 border-b-2 border-gold-500/40 pb-2 mb-5">
-                            C. Data Alamat Tempat Tinggal
+                            C. Data Alamat Tempat Tinggal Orang Tua / Wali Santri
                         </h3>
-                        <textarea id="alamatLengkap" rows="3" required placeholder="Dusun, RT/RW, Desa/Kelurahan, Kecamatan, Kabupaten/Kota, Provinsi"
-                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none"></textarea>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="sm:col-span-2">
+                                <label for="alamatRumah" class="block text-sm font-bold text-mahad-950 mb-1.5">1. Alamat Rumah <span class="text-red-500">*</span></label>
+                                <input type="text" id="alamatRumah" required placeholder="Dusun / Jalan, RT/RW" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                            <div>
+                                <label for="propinsi" class="block text-sm font-bold text-mahad-950 mb-1.5">2. Propinsi</label>
+                                <input type="text" id="propinsi" placeholder="Contoh: Jawa Tengah" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                            <div>
+                                <label for="kabupaten" class="block text-sm font-bold text-mahad-950 mb-1.5">3. Kabupaten</label>
+                                <input type="text" id="kabupaten" placeholder="Contoh: Sragen" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                            <div>
+                                <label for="kecamatan" class="block text-sm font-bold text-mahad-950 mb-1.5">4. Kecamatan</label>
+                                <input type="text" id="kecamatan" placeholder="Contoh: Masaran" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                            <div>
+                                <label for="kelurahan" class="block text-sm font-bold text-mahad-950 mb-1.5">5. Kelurahan</label>
+                                <input type="text" id="kelurahan" placeholder="Contoh: Sepat" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                            <div>
+                                <label for="noWa" class="block text-sm font-bold text-mahad-950 mb-1.5">6. No. Telp. / Hp <span class="text-red-500">*</span></label>
+                                <input type="tel" id="noWa" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                            <div>
+                                <label for="kodePos" class="block text-sm font-bold text-mahad-950 mb-1.5">7. Kode Pos (5 digit)</label>
+                                <input type="text" id="kodePos" inputmode="numeric" maxlength="5" placeholder="57282" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                        </div>
                     </div>
 
                     <!-- D. Data Kondisi Rumah -->
                     <div>
                         <h3 class="text-base sm:text-lg font-extrabold text-mahad-900 border-b-2 border-gold-500/40 pb-2 mb-5">
-                            D. Data Kondisi Rumah (Opsional)
+                            D. Data Kondisi Rumah
                         </h3>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">Status Kepemilikan Rumah</label>
+                                <label for="luasRumah" class="block text-sm font-bold text-mahad-950 mb-1.5">1. Luas Rumah (m2)</label>
+                                <input type="text" id="luasRumah" placeholder="Contoh: 72" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                            </div>
+                            <div>
+                                <label for="statusRumah" class="block text-sm font-bold text-mahad-950 mb-1.5">2. Status Kepemilikan Rumah</label>
                                 <select id="statusRumah" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
-                                    <option value="Milik Sendiri">Milik Sendiri</option>
-                                    <option value="Menumpang / Orang Tua">Menumpang / Orang Tua</option>
-                                    <option value="Kontrak / Sewa">Kontrak / Sewa</option>
+                                    <option value="">-- Pilih Kode --</option>
+                                    <option value="1 : Milik Orang Tua">1 : Milik Orang Tua</option>
+                                    <option value="2 : Milik Saudara">2 : Milik Saudara</option>
+                                    <option value="3 : Menumpang">3 : Menumpang</option>
+                                    <option value="4 : Sewa / Kontrak">4 : Sewa / Kontrak</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-mahad-950 mb-1.5">Sumber Listrik / Air</label>
-                                <input type="text" id="listrikAir" placeholder="Contoh: PLN 900VA / Sumur Bor" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                                <label for="lantaiRumah" class="block text-sm font-bold text-mahad-950 mb-1.5">3. Lantai Rumah</label>
+                                <select id="lantaiRumah" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                                    <option value="">-- Pilih Kode --</option>
+                                    <option value="1 : Tanah">1 : Tanah</option>
+                                    <option value="2 : Kayu/bambu">2 : Kayu/bambu</option>
+                                    <option value="3 : Tembok Plester">3 : Tembok Plester</option>
+                                    <option value="4 : Keramik/Granit">4 : Keramik/Granit</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="dindingRumah" class="block text-sm font-bold text-mahad-950 mb-1.5">4. Dinding Rumah</label>
+                                <select id="dindingRumah" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                                    <option value="">-- Pilih Kode --</option>
+                                    <option value="1 : Bambu/Kayu">1 : Bambu/Kayu</option>
+                                    <option value="2 : Rumbia">2 : Rumbia</option>
+                                    <option value="3 : T. tanpa Plester">3 : T. tanpa Plester</option>
+                                    <option value="4 : Tembok Plester">4 : Tembok Plester</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="sumberListrik" class="block text-sm font-bold text-mahad-950 mb-1.5">5. Sumber listrik di rumah</label>
+                                <select id="sumberListrik" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                                    <option value="">-- Pilih Kode --</option>
+                                    <option value="1 : PLN">1 : PLN</option>
+                                    <option value="2 : Genset">2 : Genset</option>
+                                    <option value="3 : Sumber lain">3 : Sumber lain</option>
+                                    <option value="4 : Belum Ada Listrik">4 : Belum Ada Listrik</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="sumberAir" class="block text-sm font-bold text-mahad-950 mb-1.5">6. Sumber air bersih</label>
+                                <select id="sumberAir" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mahad-850 focus:ring-2 focus:ring-mahad-850/20 outline-none">
+                                    <option value="">-- Pilih Kode --</option>
+                                    <option value="1 : PDAM">1 : PDAM</option>
+                                    <option value="2 : Air Sumur">2 : Air Sumur</option>
+                                    <option value="3 : Air Sungai">3 : Air Sungai</option>
+                                    <option value="4 : Air Hujan">4 : Air Hujan</option>
+                                </select>
                             </div>
                         </div>
                     </div>
 
-                    <!-- E. Pas Foto 3x4 -->
+                    <!-- E. Pas Foto -->
                     <div>
                         <h3 class="text-base sm:text-lg font-extrabold text-mahad-900 border-b-2 border-gold-500/40 pb-2 mb-5">
-                            E. Pas Foto Santri 3x4 (Background Merah)
+                            PHOTO (3x4, Background Merah)
                         </h3>
                         <div class="flex flex-col sm:flex-row items-center gap-5">
                             <div id="photo-preview-box" class="w-[90px] h-[120px] border-2 border-dashed border-mahad-850/40 rounded-lg bg-slate-50 flex items-center justify-center text-center text-[11px] text-slate-400 overflow-hidden shrink-0">
-                                <span>FOTO 3x4</span>
+                                <span>PHOTO</span>
                             </div>
                             <div class="flex-1 w-full">
                                 <input type="file" id="photoInput" accept="image/*" class="block w-full text-sm text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-mahad-850 file:text-gold-300 hover:file:bg-mahad-900 cursor-pointer">
@@ -645,20 +813,25 @@
                     </div>
                 </form>
 
-                <!-- Ringkasan, Kirim WA, Salin & Cetak A4 -->
+                <!-- Ringkasan, Konfirmasi WA, Cetak A4 & Persetujuan Panitia -->
                 <div id="summary-box" class="hidden mt-8 pt-8 border-t-2 border-dashed border-mahad-850/20">
                     <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 sm:p-6">
-                        <h3 class="font-bold text-mahad-950 text-lg mb-3 flex items-center gap-2">
-                            <i class="fa-solid fa-circle-check text-emerald-600"></i>
-                            Data Pendaftaran Siap Dikirim!
-                        </h3>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="font-bold text-mahad-950 text-lg flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                Data Siap Dikonfirmasi
+                            </h3>
+                            <span id="sheet-sync-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-900">
+                                Menunggu Persetujuan Panitia
+                            </span>
+                        </div>
                         <div id="summary-content" class="bg-white rounded-xl p-4 border border-emerald-100 text-sm text-slate-700 space-y-1.5 mb-5"></div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <a id="wa-submit-link" href="#" target="_blank" rel="noopener noreferrer"
                                class="sm:col-span-3 py-4 px-5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-center shadow-md transition-all flex items-center justify-center gap-2.5">
                                 <i class="fa-brands fa-whatsapp text-xl"></i>
-                                <span>Kirim ke WhatsApp U. Rozi (0831-0429-3071)</span>
+                                <span>Konfirmasi ke Bag. Pendaftaran (U. Rozi - 0831-0429-3071)</span>
                             </a>
                             <button type="button" onclick="window.print()"
                                     class="py-3.5 px-4 rounded-xl bg-mahad-850 hover:bg-mahad-950 text-gold-300 font-bold text-sm transition-all flex items-center justify-center gap-2">
@@ -669,6 +842,14 @@
                                     class="sm:col-span-2 py-3.5 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-sm transition-all flex items-center justify-center gap-2">
                                 <i class="fa-regular fa-copy"></i>
                                 <span>Salin Teks Pendaftaran</span>
+                            </button>
+                        </div>
+
+                        <!-- Persetujuan Panitia / Admin sebelum masuk Google Sheet -->
+                        <div class="mt-4 pt-3 border-t border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+                            <span>Data <strong>belum masuk</strong> ke Google Sheet. Setelah dikonfirmasi WA &amp; diverifikasi, Bagian Pendaftaran / Admin dapat menyetujui di bawah ini.</span>
+                            <button type="button" id="btn-panitia-approve" class="shrink-0 px-3.5 py-2 rounded-lg bg-mahad-900 hover:bg-mahad-950 text-gold-300 font-bold">
+                                <i class="fa-solid fa-user-shield mr-1"></i>Setujui &amp; Kirim ke Sheet (Panitia)
                             </button>
                         </div>
                     </div>
@@ -767,29 +948,29 @@
         </div>
     </footer>
 
-    <!-- ==================== TEMPLATE CETAK A4 RESMI ==================== -->
+    <!-- ==================== TEMPLATE CETAK A4 RESMI (SESUAI FORM ASLI) ==================== -->
     <div id="print-sheet" class="hidden">
-        <div style="display:flex; align-items:center; border-bottom:3px double #000; padding-bottom:10px; margin-bottom:14px;">
+        <div style="display:flex; align-items:center; border-bottom:2px double #000; padding-bottom:6px; margin-bottom:8px;">
             <img src="https://drive.google.com/thumbnail?id=1BX44oQVr9JVEhGGKtc9y-Rqj__0hvv0j&sz=w1000"
                  data-fallback="mahad.png"
                  onerror="handleLogoError(this)"
-                 style="height:75px; width:auto; margin-right:15px;">
-            <div style="text-align:center; flex:1;">
-                <div style="font-size:16pt; font-weight:bold;">FORMULIR BIODATA SANTRI BARU</div>
-                <div style="font-size:14pt; font-weight:bold;">MA'HAD AL ISLAM DARUL FALAH</div>
-                <div style="font-size:10pt;">Pilangbangu, Sepat, Masaran, Sragen. 57282 | Tahun Ajaran 1448 - 1449 H</div>
+                 style="height:56px; width:auto; margin-right:12px;">
+            <div style="text-align:center; flex:1; line-height:1.2;">
+                <div style="font-size:12pt; font-weight:bold;">FORM BIODATA SANTRI</div>
+                <div style="font-size:10.5pt; font-weight:bold;">PONDOK PESANTREN AL-ISLAM DARUL FALAH</div>
+                <div style="font-size:8.5pt;">PILANGBANGU, SEPAT, MASARAN, SRAGEN</div>
             </div>
         </div>
-        <div id="print-body" style="font-size:11pt; line-height:1.6;"></div>
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:32px;">
-            <div id="print-photo-slot" style="width:3cm; height:4cm; border:1px solid #000; display:flex; align-items:center; justify-content:center; font-size:9pt; text-align:center; overflow:hidden;">
-                PAS FOTO<br>3 x 4
+        <div id="print-body"></div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:14px;">
+            <div id="print-photo-slot" style="width:2.5cm; height:3.3cm; border:1px solid #000; display:flex; align-items:center; justify-content:center; font-size:8pt; text-align:center; overflow:hidden;">
+                PHOTO
             </div>
-            <div style="text-align:center; width:220px; font-size:11pt;">
-                <div id="print-date">Sragen, ....................</div>
-                <div>Calon Santri / Wali Santri,</div>
-                <div style="height:60px;"></div>
-                <div id="print-sign-name" style="font-weight:bold; text-decoration:underline;">( .............................. )</div>
+            <div style="text-align:center; width:215px; font-size:9pt; line-height:1.3;">
+                <div id="print-date">Sragen, .................... 20.....</div>
+                <div>Santri yang mengisi biodata</div>
+                <div style="height:40px;"></div>
+                <div id="print-sign-name" style="font-weight:bold;">( .............................. )</div>
             </div>
         </div>
     </div>
@@ -822,7 +1003,9 @@
             manualPutri: 0,
             tanggalUpdateManual: "19 Desember 2026",
             googleSheetId: "1kZUuJret2YPmnWeB0R8JdJ_p3Kz8G16lASiRreb-6UM",
-            sheetTabName: "Rekap Pendaftar"
+            sheetTabName: "Rekap Pendaftar",
+            appsScriptUrl: "https://script.google.com/macros/s/AKfycbx6RQ0HYBpM2tEOHtgzj2mVhuRJgjne36ShV2VOtD78RVJ-UQLPnXkHXR-IRFH8SX7Z/exec",
+            panitiaPin: "1448"
         };
 
         function parseCSVRow(row) {
@@ -1007,88 +1190,188 @@
                 reader.readAsDataURL(file);
             });
 
-            // Formulir Pendaftaran
+            // Formulir Pendaftaran (Sesuai Form Biodata Asli + Persetujuan Panitia sebelum masuk Sheet)
             let formattedWaText = '';
+            const escapeHtml = (s = '') => String(s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
             document.getElementById('psb-form').addEventListener('submit', (e) => {
                 e.preventDefault();
                 const g = id => document.getElementById(id).value.trim() || '-';
-                const data = {
-                    nama: g('namaSantri'), nik: g('nikSantri'), nisn: g('nisn'),
-                    jk: g('jenisKelamin'), ttl: g('ttl'), sekolah: g('asalSekolah'),
-                    anakKe: g('anakKe'), ayah: g('namaAyah'), pkAyah: g('pekerjaanAyah'),
-                    ibu: g('namaIbu'), pkIbu: g('pekerjaanIbu'), kk: g('noKK'),
-                    wa: g('noWa'), penghasilan: g('penghasilan'),
-                    alamat: g('alamatLengkap'), rumah: g('statusRumah'), listrik: g('listrikAir')
+                const d = {
+                    nisn: g('nisn'), nik: g('nikSantri'), nama: g('namaSantri'),
+                    tempatLahir: g('tempatLahir'), tglLahir: g('tanggalLahir'),
+                    jk: g('jenisKelamin'), pendSblm: g('pendidikanSebelumnya'),
+                    ijazah: g('ijazah'), hobi: g('hobi'), cita: g('citaCita'),
+                    kk: g('noKK'),
+                    ayah: g('namaAyah'), nikAyah: g('nikAyah'), pendAyah: g('pendAyah'), pkAyah: g('pekerjaanAyah'),
+                    ibu: g('namaIbu'), nikIbu: g('nikIbu'), pendIbu: g('pendIbu'), pkIbu: g('pekerjaanIbu'),
+                    gaji: g('penghasilan'), saudara: g('jumlahSaudara'),
+                    alamat: g('alamatRumah'), propinsi: g('propinsi'), kabupaten: g('kabupaten'),
+                    kecamatan: g('kecamatan'), kelurahan: g('kelurahan'), wa: g('noWa'), kodePos: g('kodePos'),
+                    luas: g('luasRumah'), statusR: g('statusRumah'), lantai: g('lantaiRumah'),
+                    dinding: g('dindingRumah'), listrik: g('sumberListrik'), air: g('sumberAir')
                 };
 
                 document.getElementById('summary-content').innerHTML = `
-                    <p><strong>Nama Santri:</strong> ${data.nama} (${data.jk})</p>
-                    <p><strong>NIK / NISN:</strong> ${data.nik} / ${data.nisn}</p>
-                    <p><strong>TTL:</strong> ${data.ttl} | <strong>Asal Sekolah:</strong> ${data.sekolah}</p>
-                    <p><strong>Ayah / Ibu:</strong> ${data.ayah} (${data.pkAyah}) / ${data.ibu} (${data.pkIbu})</p>
-                    <p><strong>No. KK:</strong> ${data.kk} | <strong>Penghasilan:</strong> ${data.penghasilan}</p>
-                    <p><strong>No. WA Wali:</strong> ${data.wa}</p>
-                    <p><strong>Alamat:</strong> ${data.alamat}</p>
-                    <p><strong>Kondisi Rumah:</strong> ${data.rumah} | ${data.listrik}</p>
+                    <p><strong>Nama:</strong> ${escapeHtml(d.nama)} (${escapeHtml(d.jk)})</p>
+                    <p><strong>NISN / NIK:</strong> ${escapeHtml(d.nisn)} / ${escapeHtml(d.nik)}</p>
+                    <p><strong>TTL:</strong> ${escapeHtml(d.tempatLahir)}, ${escapeHtml(d.tglLahir)} | <strong>Pendidikan Sblm:</strong> ${escapeHtml(d.pendSblm)} | <strong>Ijazah:</strong> ${escapeHtml(d.ijazah)}</p>
+                    <p><strong>Ayah / Ibu:</strong> ${escapeHtml(d.ayah)} / ${escapeHtml(d.ibu)} | <strong>No. KK:</strong> ${escapeHtml(d.kk)}</p>
+                    <p><strong>Alamat:</strong> ${escapeHtml(d.alamat)}, ${escapeHtml(d.kelurahan)}, ${escapeHtml(d.kecamatan)}, ${escapeHtml(d.kabupaten)}, ${escapeHtml(d.propinsi)} (${escapeHtml(d.kodePos)})</p>
+                    <p><strong>No. HP/WA:</strong> ${escapeHtml(d.wa)}</p>
                 `;
 
+                const row = (lbl, val) => `<tr><td style="width:205px;">${lbl}</td><td>: ${escapeHtml(val)}</td></tr>`;
                 document.getElementById('print-body').innerHTML = `
-                    <table style="width:100%; border-collapse:collapse;">
-                        <tr><td colspan="2" style="font-weight:bold; padding-top:6px;">A. DATA PRIBADI SANTRI</td></tr>
-                        <tr><td style="width:210px;">Nama Lengkap</td><td>: ${data.nama}</td></tr>
-                        <tr><td>NIK / NISN</td><td>: ${data.nik} / ${data.nisn}</td></tr>
-                        <tr><td>Jenis Kelamin</td><td>: ${data.jk}</td></tr>
-                        <tr><td>Tempat, Tanggal Lahir</td><td>: ${data.ttl}</td></tr>
-                        <tr><td>Asal Sekolah</td><td>: ${data.sekolah}</td></tr>
-                        <tr><td>Anak ke- / Saudara</td><td>: ${data.anakKe}</td></tr>
-                        <tr><td colspan="2" style="font-weight:bold; padding-top:10px;">B. DATA KELUARGA</td></tr>
-                        <tr><td>Nama Ayah / Pekerjaan</td><td>: ${data.ayah} / ${data.pkAyah}</td></tr>
-                        <tr><td>Nama Ibu / Pekerjaan</td><td>: ${data.ibu} / ${data.pkIbu}</td></tr>
-                        <tr><td>No. KK / Penghasilan</td><td>: ${data.kk} / ${data.penghasilan}</td></tr>
-                        <tr><td>No. WhatsApp Aktif</td><td>: ${data.wa}</td></tr>
-                        <tr><td colspan="2" style="font-weight:bold; padding-top:10px;">C. ALAMAT TEMPAT TINGGAL</td></tr>
-                        <tr><td>Alamat Lengkap</td><td>: ${data.alamat}</td></tr>
-                        <tr><td colspan="2" style="font-weight:bold; padding-top:10px;">D. KONDISI RUMAH</td></tr>
-                        <tr><td>Status / Listrik-Air</td><td>: ${data.rumah} / ${data.listrik}</td></tr>
+                    <table>
+                        <tr><td colspan="2" class="print-sec">A. Data Pribadi Santri</td></tr>
+                        ${row('1. NISN', d.nisn)}
+                        ${row('2. NIK', d.nik)}
+                        ${row('3. Nama Lengkap', d.nama)}
+                        ${row('4. Tempat Lahir', d.tempatLahir)}
+                        ${row('5. Tanggal Lahir', d.tglLahir)}
+                        ${row('6. Jenis Kelamin', d.jk)}
+                        ${row('7. Pendidikan Sebelumnya', d.pendSblm)}
+                        ${row('8. Ijazah', d.ijazah)}
+                        ${row('9. Hobi', d.hobi)}
+                        ${row('10. Cita-cita', d.cita)}
+                        <tr><td colspan="2" class="print-sec">B. Data Keluarga</td></tr>
+                        ${row('1. Nomor K. Keluarga', d.kk)}
+                        ${row('2a. Nama Ayah/Wali', d.ayah)}
+                        ${row('2b. NIK/No.KTP Ayah/Wali', d.nikAyah)}
+                        ${row('2c. Pendidikan Ayah/Wali', d.pendAyah)}
+                        ${row('2d. Pekerjaan Ayah/Wali', d.pkAyah)}
+                        ${row('3a. Nama Ibu/Wali', d.ibu)}
+                        ${row('3b. NIK/No.KTP Ibu/Wali', d.nikIbu)}
+                        ${row('3c. Pendidikan Ibu/Wali', d.pendIbu)}
+                        ${row('3d. Pekerjaan Ibu/Wali', d.pkIbu)}
+                        ${row('4. Rata-rata Penghasilan / bln', d.gaji)}
+                        ${row('5. Jumlah Saudara Kandung', d.saudara)}
+                        <tr><td colspan="2" class="print-sec">C. Data Alamat Tempat Tinggal Orang Tua / Wali Santri</td></tr>
+                        ${row('1. Alamat Rumah', d.alamat)}
+                        ${row('2. Propinsi', d.propinsi)}
+                        ${row('3. Kabupaten', d.kabupaten)}
+                        ${row('4. Kecamatan', d.kecamatan)}
+                        ${row('5. Kelurahan', d.kelurahan)}
+                        ${row('6. No. Telp./ Hp', d.wa)}
+                        ${row('7. Kode Pos', d.kodePos)}
+                        <tr><td colspan="2" class="print-sec">D. Data Kondisi Rumah</td></tr>
+                        ${row('1. Luas Rumah (m2)', d.luas)}
+                        ${row('2. Status Kepemilikan Rumah', d.statusR)}
+                        ${row('3. Lantai Rumah', d.lantai)}
+                        ${row('4. Dinding Rumah', d.dinding)}
+                        ${row('5. Sumber listrik di rumah', d.listrik)}
+                        ${row('6. Sumber air bersih', d.air)}
                     </table>
                 `;
                 const tgl = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
                 document.getElementById('print-date').textContent = `Sragen, ${tgl}`;
-                document.getElementById('print-sign-name').textContent = `( ${data.nama} )`;
+                document.getElementById('print-sign-name').textContent = `( ${d.nama} )`;
 
                 formattedWaText =
-`Assalamu'alaikum warahmatullahi wabarakatuh Ustadz Rozi (Bag. Pendaftaran).
-
-Saya mendaftarkan calon santri baru *Ma'had Al Islam Darul Falah* Tahun Ajaran *1448-1449 H*:
+`Assalamu'alaikum Ustadz Rozi (Bag. Pendaftaran).
+Konfirmasi *FORM BIODATA SANTRI* Darul Falah (Menunggu Persetujuan masuk Google Sheet):
 
 *A. Data Pribadi Santri*
-• Nama: ${data.nama}
-• NIK / NISN: ${data.nik} / ${data.nisn}
-• Jenis Kelamin: ${data.jk}
-• TTL: ${data.ttl}
-• Asal Sekolah: ${data.sekolah}
-• Anak ke-: ${data.anakKe}
+• NISN / NIK: ${d.nisn} / ${d.nik}
+• Nama: ${d.nama}
+• TTL: ${d.tempatLahir}, ${d.tglLahir}
+• JK: ${d.jk}
+• Pendidikan Sebelumnya: ${d.pendSblm}
+• Ijazah: ${d.ijazah}
+• Hobi / Cita-cita: ${d.hobi} / ${d.cita}
 
 *B. Data Keluarga*
-• Ayah: ${data.ayah} (${data.pkAyah})
-• Ibu: ${data.ibu} (${data.pkIbu})
-• No. KK: ${data.kk}
-• Penghasilan: ${data.penghasilan}
-• No. WA Aktif: ${data.wa}
+• No. KK: ${d.kk}
+• Ayah/Wali: ${d.ayah} (NIK: ${d.nikAyah}, Pend: ${d.pendAyah}, Kerja: ${d.pkAyah})
+• Ibu/Wali: ${d.ibu} (NIK: ${d.nikIbu}, Pend: ${d.pendIbu}, Kerja: ${d.pkIbu})
+• Penghasilan: ${d.gaji}
+• Jml Saudara: ${d.saudara}
 
-*C. Alamat Lengkap*
-• ${data.alamat}
+*C. Alamat Tempat Tinggal*
+• ${d.alamat}, Kel. ${d.kelurahan}, Kec. ${d.kecamatan}, Kab. ${d.kabupaten}, ${d.propinsi} (${d.kodePos})
+• No. HP/WA: ${d.wa}
 
 *D. Kondisi Rumah*
-• ${data.rumah} | ${data.listrik}
-
-Jazakumullahu khairan katsiran.`;
+• Luas: ${d.luas} m2 | Status: ${d.statusR}
+• Lantai: ${d.lantai} | Dinding: ${d.dinding}
+• Listrik: ${d.listrik} | Air: ${d.air}`;
 
                 document.getElementById('wa-submit-link').href = `https://wa.me/6283104293071?text=${encodeURIComponent(formattedWaText)}`;
+
+                // Simpan payload sementara (BELUM dikirim ke Google Sheet sampai panitia menyetujui)
+                window.__lastPsbPayload = {
+                    sheetId: CONFIG_PSB.googleSheetId,
+                    sheetName: CONFIG_PSB.sheetTabName,
+                    status_verifikasi: 'DISETUJUI_PANITIA',
+                    nisn: d.nisn === '-' ? '' : d.nisn,
+                    nik: d.nik === '-' ? '' : d.nik,
+                    nama: d.nama,
+                    ttl: `${d.tempatLahir}, ${d.tglLahir}`,
+                    jk: d.jk.includes('Perempuan') ? 'Perempuan' : 'Laki-Laki',
+                    asal_sekolah: d.pendSblm === '-' ? '' : d.pendSblm,
+                    ijazah: d.ijazah === '-' ? '' : d.ijazah,
+                    hobi: d.hobi === '-' ? '' : d.hobi,
+                    cita_cita: d.cita === '-' ? '' : d.cita,
+                    kk: d.kk === '-' ? '' : d.kk,
+                    ayah_nama: d.ayah === '-' ? '' : d.ayah,
+                    ayah_nik: d.nikAyah === '-' ? '' : d.nikAyah,
+                    ayah_pend: d.pendAyah === '-' ? '' : d.pendAyah,
+                    ayah_kerja: d.pkAyah === '-' ? '' : d.pkAyah,
+                    ibu_nama: d.ibu === '-' ? '' : d.ibu,
+                    ibu_nik: d.nikIbu === '-' ? '' : d.nikIbu,
+                    ibu_pend: d.pendIbu === '-' ? '' : d.pendIbu,
+                    ibu_kerja: d.pkIbu === '-' ? '' : d.pkIbu,
+                    penghasilan: d.gaji === '-' ? '' : d.gaji,
+                    saudara: d.saudara === '-' ? '' : d.saudara,
+                    alamat: `${d.alamat}, Kel. ${d.kelurahan}, Kec. ${d.kecamatan}, Kab. ${d.kabupaten}, ${d.propinsi} ${d.kodePos}`,
+                    hp: d.wa === '-' ? '' : d.wa,
+                    luas_rumah: d.luas === '-' ? '' : d.luas,
+                    status_rumah: d.statusR === '-' ? '' : d.statusR,
+                    lantai_rumah: d.lantai === '-' ? '' : d.lantai,
+                    dinding_rumah: d.dinding === '-' ? '' : d.dinding,
+                    listrik_rumah: d.listrik === '-' ? '' : d.listrik,
+                    air_bersih: d.air === '-' ? '' : d.air
+                };
+
+                const badge = document.getElementById('sheet-sync-badge');
+                badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-900';
+                badge.textContent = 'Menunggu Persetujuan Panitia';
+
                 const box = document.getElementById('summary-box');
                 box.classList.remove('hidden');
                 box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                showToast('Data siap dikirim ke WA atau dicetak A4!');
+                showToast('Silakan konfirmasi ke WA U. Rozi. Data belum masuk Sheet.');
+            });
+
+            document.getElementById('btn-panitia-approve').addEventListener('click', () => {
+                const payload = window.__lastPsbPayload;
+                if (!payload) { showToast('Proses formulir terlebih dahulu.'); return; }
+                const pin = prompt('Masukkan PIN Bagian Pendaftaran / Admin:');
+                if (pin !== CONFIG_PSB.panitiaPin) {
+                    showToast('PIN salah. Data tidak dimasukkan ke Sheet.');
+                    return;
+                }
+                const badge = document.getElementById('sheet-sync-badge');
+                badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-blue-100 text-blue-900';
+                badge.textContent = 'Mengirim ke Google Sheet...';
+
+                fetch(CONFIG_PSB.appsScriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                }).then(() => {
+                    badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900';
+                    badge.textContent = 'Disetujui Panitia & Masuk Google Sheet';
+                    loadStatistikPendaftar();
+                    showToast('Data disetujui dan masuk ke Google Sheet!');
+                }).catch(() => {
+                    badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-red-100 text-red-900';
+                    badge.textContent = 'Gagal kirim ke Sheet';
+                });
             });
 
             document.getElementById('copy-data-btn').addEventListener('click', () => {
