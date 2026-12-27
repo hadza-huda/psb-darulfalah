@@ -805,10 +805,10 @@
                 <!-- Ringkasan, Kirim WA, Salin & Cetak A4 -->
                 <div id="summary-box" class="hidden mt-8 pt-8 border-t-2 border-dashed border-mahad-850/20">
                     <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 sm:p-6">
-                        <h3 class="font-bold text-mahad-950 text-lg mb-3 flex items-center gap-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3"><h3 class="font-bold text-mahad-950 text-lg flex items-center gap-2">
                             <i class="fa-solid fa-circle-check text-emerald-600"></i>
                             Data Pendaftaran Siap Dikirim!
-                        </h3>
+                        </h3><span id="sheet-sync-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-900">Menunggu sinkronisasi Sheet</span></div>
                         <div id="summary-content" class="bg-white rounded-xl p-4 border border-emerald-100 text-sm text-slate-700 space-y-1.5 mb-5"></div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -962,9 +962,10 @@
             kuotaPutri: 40,
             manualPutra: 0,
             manualPutri: 0,
-            tanggalUpdateManual: "19 Desember 2026",
+            tanggalUpdateManual: "27 Desember 2026",
             googleSheetId: "1kZUuJret2YPmnWeB0R8JdJ_p3Kz8G16lASiRreb-6UM",
-            sheetTabName: "Rekap Pendaftar"
+            sheetTabName: "Rekap Pendaftar",
+            appsScriptUrl: "https://script.google.com/macros/s/AKfycbx6RQ0HYBpM2tEOHtgzj2mVhuRJgjne36ShV2VOtD78RVJ-UQLPnXkHXR-IRFH8SX7Z/exec" // Opsional: isi dengan URL Web App Google Apps Script (.../exec) agar kirim form otomatis mengisi Sheet
         };
 
         function escapeHtml(str = '') {
@@ -1313,7 +1314,58 @@ Jazakumullahu khairan katsiran.`;
                 const box = document.getElementById('summary-box');
                 box.classList.remove('hidden');
                 box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                showToast('Data siap dikirim ke WA atau dicetak A4!');
+
+                const badge = document.getElementById('sheet-sync-badge');
+                const scriptUrl = (CONFIG_PSB.appsScriptUrl || '').trim();
+                if (scriptUrl) {
+                    badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-blue-100 text-blue-900';
+                    badge.textContent = 'Mengirim ke Google Sheet...';
+                    const payload = {
+                        sheetId: CONFIG_PSB.googleSheetId,
+                        sheetName: CONFIG_PSB.sheetTabName,
+                        nama: d.nama,
+                        nik: d.nik === '-' ? '' : d.nik,
+                        nisn: d.nisn === '-' ? '' : d.nisn,
+                        jk: d.jk.includes('Perempuan') ? 'Perempuan' : 'Laki-Laki',
+                        ttl: [d.lahir !== '-' ? d.lahir : '', d.tgl !== '-' ? d.tgl : ''].filter(Boolean).join(', '),
+                        asal_sekolah: d.pendSblm === '-' ? '' : d.pendSblm,
+                        saudara: d.saudara === '-' ? '' : d.saudara,
+                        ayah_nama: d.ayah === '-' ? '' : d.ayah,
+                        ayah_kerja: d.pkAyah === '-' ? '' : d.pkAyah,
+                        ibu_nama: d.ibu === '-' ? '' : d.ibu,
+                        ibu_kerja: d.pkIbu === '-' ? '' : d.pkIbu,
+                        kk: d.kk === '-' ? '' : d.kk,
+                        hp: d.wa === '-' ? '' : d.wa,
+                        penghasilan: d.gaji === '-' ? '' : d.gaji,
+                        alamat: [d.alamat !== '-' ? d.alamat : '', d.kelurahan !== '-' ? 'Ds. ' + d.kelurahan : '', d.kecamatan !== '-' ? 'Kec. ' + d.kecamatan : '', d.kabupaten !== '-' ? 'Kab. ' + d.kabupaten : ''].filter(Boolean).join(', '),
+                        status_rumah: d.statusR === '-' ? '' : d.statusR,
+                        listrik_air: [d.listrik !== '-' ? d.listrik : '', d.air !== '-' ? d.air : ''].filter(Boolean).join(' / '),
+                        keterangan: [
+                            d.hobi !== '-' ? 'Hobi: ' + d.hobi : '',
+                            d.cita !== '-' ? 'Cita: ' + d.cita : '',
+                            d.ijazah !== '-' ? 'Ijazah: ' + d.ijazah : ''
+                        ].filter(Boolean).join('; ')
+                    };
+                    fetch(scriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    }).then(() => {
+                        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900';
+                        badge.textContent = 'Terkirim ke Google Sheet (Rekap Pendaftar)';
+                        loadStatistikPendaftar();
+                        showToast('Data terkirim ke Google Sheet & siap dicetak/WA!');
+                    }).catch(() => {
+                        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-red-100 text-red-900';
+                        badge.textContent = 'Gagal kirim ke Sheet (cek URL Apps Script)';
+                        showToast('Gagal kirim ke Sheet, tetap bisa kirim WA / cetak A4.');
+                    });
+                } else {
+                    badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-900';
+                    badge.textContent = 'Isi appsScriptUrl agar otomatis masuk Sheet';
+                    showToast('Data siap dikirim ke WA atau dicetak A4!');
+                }
             });
 
             document.getElementById('copy-data-btn').addEventListener('click', () => {
