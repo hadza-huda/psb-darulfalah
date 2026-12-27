@@ -221,12 +221,19 @@
                             Update Jumlah Pendaftar
                         </span>
                     </div>
-                    <button type="button" id="btn-refresh-stat" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mahad-900 hover:bg-mahad-800 border border-gold-500/30 text-[10px] sm:text-xs text-emerald-100 font-semibold transition-colors">
-                        <i class="fa-solid fa-rotate text-gold-400"></i>
-                        <span>Refresh</span>
-                    </button>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="btn-refresh-stat" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mahad-900 hover:bg-mahad-800 border border-gold-500/30 text-[10px] sm:text-xs text-emerald-100 font-semibold transition-colors">
+                            <i class="fa-solid fa-rotate text-gold-400"></i>
+                            <span>Refresh</span>
+                        </button>
+                        <button type="button" id="btn-toggle-stat" aria-expanded="true" aria-controls="perolehan-body" title="Sembunyikan / Tampilkan"
+                                class="w-7 h-7 sm:w-8 sm:h-8 inline-flex items-center justify-center rounded-full bg-mahad-900 hover:bg-mahad-800 border border-gold-500/30 text-gold-300 transition-colors">
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                        </button>
+                    </div>
                 </div>
 
+                <div id="perolehan-body">
                 <!-- 3 Angka Ringkas -->
                 <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
                     <div class="bg-mahad-900/90 border border-gold-500/30 rounded-xl py-2 px-1.5 sm:p-3">
@@ -254,6 +261,7 @@
                 <div class="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[10px] sm:text-xs text-emerald-200/90">
                     <span id="sisa-total">Sisa kuota: 80 santri (40 Pa / 40 Pi)</span>
                     <span id="stat-updated" class="text-gold-300/90">Memuat data...</span>
+                </div>
                 </div>
             </div>
 
@@ -1121,6 +1129,16 @@
                 loadStatistikPendaftar();
                 showToast('Memuat ulang data pendaftar...');
             });
+
+            const btnToggleStat = document.getElementById('btn-toggle-stat');
+            const perolehanBody = document.getElementById('perolehan-body');
+            if (btnToggleStat && perolehanBody) {
+                btnToggleStat.addEventListener('click', () => {
+                    const isHidden = perolehanBody.classList.toggle('hidden');
+                    btnToggleStat.setAttribute('aria-expanded', String(!isHidden));
+                    btnToggleStat.title = isHidden ? 'Tampilkan jumlah pendaftar' : 'Sembunyikan jumlah pendaftar';
+                });
+            }
 
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
