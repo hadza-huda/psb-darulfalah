@@ -190,40 +190,60 @@
                             Update Jumlah Pendaftar
                         </span>
                     </div>
-                    <button type="button" id="btn-refresh-stat" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mahad-900 hover:bg-mahad-800 border border-gold-500/30 text-[10px] sm:text-xs text-emerald-100 font-semibold transition-colors">
-                        <i class="fa-solid fa-rotate text-gold-400"></i>
-                        <span>Refresh</span>
-                    </button>
-                </div>
-
-                <!-- 3 Angka Ringkas -->
-                <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
-                    <div class="bg-mahad-900/90 border border-gold-500/30 rounded-xl py-2 px-1.5 sm:p-3">
-                        <span class="block text-[10px] sm:text-xs text-gold-300 font-semibold uppercase">Total</span>
-                        <span id="stat-total" class="text-xl sm:text-3xl font-extrabold text-white leading-tight">0</span>
-                        <span id="stat-total-kuota" class="block text-[10px] text-emerald-200/80">/ 80</span>
-                    </div>
-                    <div class="bg-mahad-900/90 border border-mahad-800 rounded-xl py-2 px-1.5 sm:p-3">
-                        <span class="block text-[10px] sm:text-xs text-emerald-300 font-semibold uppercase">Putra</span>
-                        <span id="stat-putra" class="text-xl sm:text-3xl font-extrabold text-white leading-tight">0</span>
-                        <span id="stat-putra-kuota" class="block text-[10px] text-emerald-200/80">/ 40</span>
-                    </div>
-                    <div class="bg-mahad-900/90 border border-mahad-800 rounded-xl py-2 px-1.5 sm:p-3">
-                        <span class="block text-[10px] sm:text-xs text-amber-300 font-semibold uppercase">Putri</span>
-                        <span id="stat-putri" class="text-xl sm:text-3xl font-extrabold text-gold-400 leading-tight">0</span>
-                        <span id="stat-putri-kuota" class="block text-[10px] text-emerald-200/80">/ 40</span>
+                    <div class="flex items-center gap-1.5 relative">
+                        <button type="button" id="btn-refresh-stat" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mahad-900 hover:bg-mahad-800 border border-gold-500/30 text-[10px] sm:text-xs text-emerald-100 font-semibold transition-colors">
+                            <i class="fa-solid fa-rotate text-gold-400"></i>
+                            <span>Refresh</span>
+                        </button>
+                        <button type="button" id="btn-quota-dots" aria-label="Opsi tampilan update pendaftar" aria-expanded="false" aria-controls="quota-menu"
+                                class="w-7 h-7 rounded-full bg-mahad-900 hover:bg-mahad-800 border border-gold-500/30 text-gold-300 flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-ellipsis-vertical text-xs"></i>
+                        </button>
+                        <div id="quota-menu" role="menu"
+                             class="hidden absolute right-0 top-9 w-52 bg-mahad-950 border border-gold-500/40 rounded-xl p-1.5 shadow-2xl z-30">
+                            <button type="button" id="btn-toggle-quota" role="menuitem"
+                                    class="w-full text-left px-3 py-2 rounded-lg text-xs text-emerald-100 hover:bg-mahad-850 font-medium flex items-center gap-2">
+                                <i id="icon-toggle-quota" class="fa-regular fa-eye-slash text-gold-400"></i>
+                                <span id="label-toggle-quota">Sembunyikan update</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Progress Bar Total -->
-                <div class="mt-2.5 w-full bg-mahad-900 rounded-full h-2 overflow-hidden">
-                    <div id="bar-total" class="bg-gradient-to-r from-gold-400 to-gold-500 h-2 rounded-full transition-all duration-700" style="width: 0%"></div>
+                <div id="quota-body">
+                    <!-- 3 Angka Ringkas -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+                        <div class="bg-mahad-900/90 border border-gold-500/30 rounded-xl py-2 px-1.5 sm:p-3">
+                            <span class="block text-[10px] sm:text-xs text-gold-300 font-semibold uppercase">Total</span>
+                            <span id="stat-total" class="text-xl sm:text-3xl font-extrabold text-white leading-tight">0</span>
+                            <span id="stat-total-kuota" class="block text-[10px] text-emerald-200/80">/ 80</span>
+                        </div>
+                        <div class="bg-mahad-900/90 border border-mahad-800 rounded-xl py-2 px-1.5 sm:p-3">
+                            <span class="block text-[10px] sm:text-xs text-emerald-300 font-semibold uppercase">Putra</span>
+                            <span id="stat-putra" class="text-xl sm:text-3xl font-extrabold text-white leading-tight">0</span>
+                            <span id="stat-putra-kuota" class="block text-[10px] text-emerald-200/80">/ 40</span>
+                        </div>
+                        <div class="bg-mahad-900/90 border border-mahad-800 rounded-xl py-2 px-1.5 sm:p-3">
+                            <span class="block text-[10px] sm:text-xs text-amber-300 font-semibold uppercase">Putri</span>
+                            <span id="stat-putri" class="text-xl sm:text-3xl font-extrabold text-gold-400 leading-tight">0</span>
+                            <span id="stat-putri-kuota" class="block text-[10px] text-emerald-200/80">/ 40</span>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar Total -->
+                    <div class="mt-2.5 w-full bg-mahad-900 rounded-full h-2 overflow-hidden">
+                        <div id="bar-total" class="bg-gradient-to-r from-gold-400 to-gold-500 h-2 rounded-full transition-all duration-700" style="width: 0%"></div>
+                    </div>
+
+                    <div class="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[10px] sm:text-xs text-emerald-200/90">
+                        <span id="sisa-total">Sisa kuota: 80 santri (40 Pa / 40 Pi)</span>
+                        <span id="stat-updated" class="text-gold-300/90">Memuat data...</span>
+                    </div>
                 </div>
 
-                <div class="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[10px] sm:text-xs text-emerald-200/90">
-                    <span id="sisa-total">Sisa kuota: 80 santri (40 Pa / 40 Pi)</span>
-                    <span id="stat-updated" class="text-gold-300/90">Memuat data...</span>
-                </div>
+                <p id="quota-hidden-note" class="hidden text-[11px] sm:text-xs text-emerald-200/75 italic">
+                    Update jumlah pendaftar disembunyikan. Klik ikon titik tiga (⋮) untuk menampilkan kembali.
+                </p>
             </div>
 
             <!-- ==================== COUNTDOWN DIPERKECIL ==================== -->
@@ -937,6 +957,50 @@
             document.getElementById('btn-refresh-stat').addEventListener('click', () => {
                 loadStatistikPendaftar();
                 showToast('Memuat ulang data pendaftar...');
+            });
+
+            // Toggle menu titik tiga (⋮) untuk menyembunyikan/menampilkan Update Jumlah Pendaftar
+            const QUOTA_STORAGE_KEY = 'darulfalah_hide_quota_update';
+            const quotaDotsBtn = document.getElementById('btn-quota-dots');
+            const quotaMenu = document.getElementById('quota-menu');
+            const toggleQuotaBtn = document.getElementById('btn-toggle-quota');
+            const quotaBody = document.getElementById('quota-body');
+            const quotaHiddenNote = document.getElementById('quota-hidden-note');
+            const toggleQuotaLabel = document.getElementById('label-toggle-quota');
+            const toggleQuotaIcon = document.getElementById('icon-toggle-quota');
+
+            function applyQuotaVisibility(isHidden) {
+                quotaBody.classList.toggle('hidden', isHidden);
+                quotaHiddenNote.classList.toggle('hidden', !isHidden);
+                toggleQuotaLabel.textContent = isHidden ? 'Tampilkan update' : 'Sembunyikan update';
+                toggleQuotaIcon.className = isHidden
+                    ? 'fa-regular fa-eye text-gold-400'
+                    : 'fa-regular fa-eye-slash text-gold-400';
+            }
+
+            applyQuotaVisibility(localStorage.getItem(QUOTA_STORAGE_KEY) === '1');
+
+            quotaDotsBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = !quotaMenu.classList.contains('hidden');
+                quotaMenu.classList.toggle('hidden', isOpen);
+                quotaDotsBtn.setAttribute('aria-expanded', String(!isOpen));
+            });
+
+            toggleQuotaBtn.addEventListener('click', () => {
+                const nextHidden = !quotaBody.classList.contains('hidden');
+                localStorage.setItem(QUOTA_STORAGE_KEY, nextHidden ? '1' : '0');
+                applyQuotaVisibility(nextHidden);
+                quotaMenu.classList.add('hidden');
+                quotaDotsBtn.setAttribute('aria-expanded', 'false');
+                showToast(nextHidden ? 'Update pendaftar disembunyikan.' : 'Update pendaftar ditampilkan.');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!quotaMenu.contains(e.target) && e.target !== quotaDotsBtn) {
+                    quotaMenu.classList.add('hidden');
+                    quotaDotsBtn.setAttribute('aria-expanded', 'false');
+                }
             });
 
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
