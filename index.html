@@ -71,22 +71,65 @@
             background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23064e3b' fill-opacity='0.04'%3E%3Cpath d='M40 0l10 30 30 10-30 10-10 30-10-30L0 40l30-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
         }
 
-        /* Print Layout A4 untuk Formulir Biodata Santri */
+        /* Print Layout A4 1 Halaman Rapi untuk Formulir Biodata Santri */
         @media print {
+            html, body {
+                width: 210mm;
+                height: 297mm;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #fff !important;
+            }
             body * { visibility: hidden; }
             #print-sheet, #print-sheet * { visibility: visible; }
             #print-sheet {
-                position: absolute;
+                position: fixed;
                 left: 0;
                 top: 0;
-                width: 100%;
+                width: 210mm;
+                max-height: 281mm;
                 display: block !important;
                 background: #fff !important;
                 color: #000 !important;
-                padding: 8mm 12mm;
+                padding: 5mm 9mm !important;
+                box-sizing: border-box;
                 font-family: "Times New Roman", serif;
+                break-inside: avoid;
+                page-break-inside: avoid;
             }
-            @page { size: A4 portrait; margin: 8mm; }
+            #print-sheet table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 8.4pt !important;
+                line-height: 1.22 !important;
+            }
+            #print-sheet td {
+                padding: 0.4px 2px !important;
+                vertical-align: top;
+            }
+            #print-sheet .print-sec {
+                font-weight: bold;
+                padding-top: 4px !important;
+                padding-bottom: 1px !important;
+                font-size: 8.8pt !important;
+            }
+            #print-sheet .print-kop {
+                padding-bottom: 4px !important;
+                margin-bottom: 5px !important;
+            }
+            #print-sheet .print-kop img {
+                height: 46px !important;
+            }
+            #print-sheet .print-footer {
+                margin-top: 8px !important;
+                gap: 12px;
+            }
+            #print-sheet #print-photo-slot {
+                width: 2.4cm !important;
+                height: 3.2cm !important;
+                font-size: 7.5pt !important;
+            }
+            @page { size: A4 portrait; margin: 5mm; }
         }
     </style>
 </head>
@@ -466,7 +509,7 @@
         </div>
     </section>
 
-    <!-- ==================== FORM BIODATA SANTRI (DISAMAKAN DENGAN FOTO) ==================== -->
+    <!-- ==================== FORM BIODATA SANTRI ==================== -->
     <section id="formulir" class="py-14 sm:py-20 islamic-pattern-light">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
@@ -878,28 +921,28 @@
         </div>
     </footer>
 
-    <!-- ==================== TEMPLATE CETAK A4 RESMI ==================== -->
+    <!-- ==================== TEMPLATE CETAK A4 RESMI (1 HALAMAN) ==================== -->
     <div id="print-sheet" class="hidden">
-        <div style="display:flex; align-items:center; border-bottom:3px double #000; padding-bottom:8px; margin-bottom:10px;">
+        <div class="print-kop" style="display:flex; align-items:center; border-bottom:2px double #000; padding-bottom:5px; margin-bottom:6px;">
             <img src="https://drive.google.com/thumbnail?id=1BX44oQVr9JVEhGGKtc9y-Rqj__0hvv0j&sz=w1000"
                  data-fallback="mahad.png"
                  onerror="handleLogoError(this)"
-                 style="height:68px; width:auto; margin-right:14px;">
-            <div style="text-align:center; flex:1;">
-                <div style="font-size:15pt; font-weight:bold;">FORM BIODATA SANTRI</div>
-                <div style="font-size:13pt; font-weight:bold;">PONDOK PESANTREN AL-ISLAM DARUL FALAH</div>
-                <div style="font-size:9.5pt;">PILANGBANGU, SEPAT, MASARAN, SRAGEN</div>
+                 style="height:50px; width:auto; margin-right:10px;">
+            <div style="text-align:center; flex:1; line-height:1.15;">
+                <div style="font-size:12pt; font-weight:bold;">FORM BIODATA SANTRI</div>
+                <div style="font-size:10.5pt; font-weight:bold;">PONDOK PESANTREN AL-ISLAM DARUL FALAH</div>
+                <div style="font-size:8pt;">PILANGBANGU, SEPAT, MASARAN, SRAGEN</div>
             </div>
         </div>
-        <div id="print-body" style="font-size:10pt; line-height:1.45;"></div>
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:24px;">
-            <div id="print-photo-slot" style="width:3cm; height:4cm; border:1px solid #000; display:flex; align-items:center; justify-content:center; font-size:9pt; text-align:center; overflow:hidden;">
+        <div id="print-body" style="font-size:8.5pt; line-height:1.22;"></div>
+        <div class="print-footer" style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:10px;">
+            <div id="print-photo-slot" style="width:2.4cm; height:3.2cm; border:1px solid #000; display:flex; align-items:center; justify-content:center; font-size:7.5pt; text-align:center; overflow:hidden;">
                 PHOTO
             </div>
-            <div style="text-align:center; width:230px; font-size:10.5pt;">
+            <div style="text-align:center; width:210px; font-size:8.8pt; line-height:1.25;">
                 <div id="print-date">Sragen, .................... 20.....</div>
                 <div>Santri yang mengisi biodata</div>
-                <div style="height:56px;"></div>
+                <div style="height:34px;"></div>
                 <div id="print-sign-name" style="font-weight:bold;">( .............................. )</div>
             </div>
         </div>
@@ -1186,27 +1229,27 @@
                     <p><strong>D. Kondisi Rumah:</strong> 1. Luas: ${eD.luas} m2 | 2. Status: ${eD.statusR} | 3. Lantai: ${eD.lantai} | 4. Dinding: ${eD.dinding} | 5. Listrik: ${eD.listrik} | 6. Air: ${eD.air}</p>
                 `;
 
-                const row = (label, val) => `<tr><td style="width:235px;">${label}</td><td>: ${escapeHtml(val)}</td></tr>`;
+                const row = (label, val) => `<tr><td style="width:195px;">${label}</td><td>: ${escapeHtml(val)}</td></tr>`;
                 document.getElementById('print-body').innerHTML = `
                     <table style="width:100%; border-collapse:collapse;">
-                        <tr><td colspan="2" style="font-weight:bold; padding-top:4px;">A. Data Pribadi Santri</td></tr>
+                        <tr><td colspan="2" class="print-sec">A. Data Pribadi Santri</td></tr>
                         ${row('1. NISN', d.nisn)}${row('2. NIK', d.nik)}${row('3. Nama Lengkap', d.nama)}
                         ${row('4. Tempat Lahir', d.lahir)}${row('5. Tanggal Lahir (dd/mm/yyyy)', d.tgl)}
                         ${row('6. Jenis Kelamin', d.jk)}${row('7. Pendidikan Sebelumnya', d.pendSblm)}
                         ${row('8. Ijazah', d.ijazah)}${row('9. Hobi', d.hobi)}${row('10. Cita-cita', d.cita)}
-                        <tr><td colspan="2" style="font-weight:bold; padding-top:8px;">B. Data Keluarga</td></tr>
+                        <tr><td colspan="2" class="print-sec">B. Data Keluarga</td></tr>
                         ${row('1. Nomor K. Keluarga', d.kk)}${row('2a. Nama Ayah / Wali', d.ayah)}
                         ${row('2b. NIK/No.KTP Ayah / Wali', d.nikAyah)}${row('2c. Pendidikan Ayah / Wali', d.pendAyah)}
                         ${row('2d. Pekerjaan Ayah / Wali', d.pkAyah)}${row('3a. Nama Ibu / Wali', d.ibu)}
                         ${row('3b. NIK/No.KTP Ibu / Wali', d.nikIbu)}${row('3c. Pendidikan Ibu / Wali', d.pendIbu)}
                         ${row('3d. Pekerjaan Ibu / Wali', d.pkIbu)}${row('4. Rata-rata Penghasilan / bln', d.gaji)}
                         ${row('5. Jumlah Saudara Kandung', d.saudara)}
-                        <tr><td colspan="2" style="font-weight:bold; padding-top:8px;">C. Data Alamat Tempat Tinggal</td></tr>
+                        <tr><td colspan="2" class="print-sec">C. Data Alamat Tempat Tinggal</td></tr>
                         ${row('1. Alamat Rumah', d.alamat)}${row('2. Propinsi', d.propinsi)}
                         ${row('3. Kabupaten', d.kabupaten)}${row('4. Kecamatan', d.kecamatan)}
                         ${row('5. Kelurahan', d.kelurahan)}${row('6. No. Telp. / Hp', d.wa)}
                         ${row('7. Kode Pos', d.kodePos)}
-                        <tr><td colspan="2" style="font-weight:bold; padding-top:8px;">D. Data Kondisi Rumah</td></tr>
+                        <tr><td colspan="2" class="print-sec">D. Data Kondisi Rumah</td></tr>
                         ${row('1. Luas Rumah (m2)', d.luas)}${row('2. Status Kepemilikan Rumah', d.statusR)}
                         ${row('3. Lantai Rumah', d.lantai)}${row('4. Dinding Rumah', d.dinding)}
                         ${row('5. Sumber listrik di rumah', d.listrik)}${row('6. Sumber air bersih', d.air)}
